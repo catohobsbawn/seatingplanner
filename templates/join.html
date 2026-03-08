@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %} | Join Event {% endblock %}
+
+{% block main %}
+    <form action="/join_event" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="join_token" placeholder="Join token" type="text">
+        </div>
+        <button class="btn btn-primary" type="submit">Join</button>
+    </form>
+{% endblock %}

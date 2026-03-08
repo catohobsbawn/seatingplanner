@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %} | Create Event {% endblock %}
+
+{% block main %}
+    <form action="/create_event" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="event_title" placeholder="Event title" type="text">
+        </div>
+        <button class="btn btn-primary" type="submit">Create</button>
+    </form>
+{% endblock %}

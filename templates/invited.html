@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+
+{% block title %} | Admin View {% endblock %}
+
+{% block main %}
+    <p>Invited {{ invitee_name }} to {{ event_title }}.</p>
+    <p>Share this join token with them so they can join the event: {{ join_token }}</p>
+    <p><a href="/">Go to my events</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %} | Generating Seats {% endblock %}
+
+{% block main %}
+
+<div class="loading-container">
+    <div class="loading-text" style="text-align: left">Generating your seating plan</div>
+</div>
+<p></p>
+Please wait for your seating plan to finish generating and you will be redirected.
+
+<script>
+    fetch("/do_generate_seats", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        // '{{ event_id }}' is replaced by your server-side variable
+        body: JSON.stringify({ event_id: "{{ event_id }}" })
+    })
+    .then(response => {
+        window.location.href="/generated_seats";
+    });
+</script>
+
+{% endblock %}

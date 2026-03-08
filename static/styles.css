@@ -1,0 +1,55 @@
+/* Size for brand */
+nav .navbar-brand
+{
+    font-size: x-large;
+}
+
+/* Colors for brand */
+nav .navbar-brand .blue
+{
+    color: #537fbe;
+}
+nav .navbar-brand .red
+{
+    color: #ea433b;
+}
+nav .navbar-brand .yellow
+{
+    color: #f5b82e;
+}
+nav .navbar-brand .green
+{
+    color: #2e944b;
+}
+
+/* for the dynamic loading part*/
+/* The outer container takes up the space you want to center within */
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .loading-text {
+    font-size: 24px;
+    /* This ensures the 'Loading' word stays centered */
+    display: flex;
+    width: fit-content;
+  }
+
+  .loading-text::after {
+    content: '';
+    animation: dots 2s steps(4, end) infinite;
+    /* Reserving space for 3 dots so the word 'Loading' doesn't shift */
+    width: 1.5em;
+    text-align: left;
+    display: inline-block;
+  }
+
+  @keyframes dots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+  }

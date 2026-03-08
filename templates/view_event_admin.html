@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block title %} | Admin View {% endblock %}
+
+{% block main %}
+    <h1>{{ event_title }}</h1>
+    <p></p>
+    <table  style="width: 100%; text-align: left">
+        <colgroup>
+            <col style="width: 50%;">
+            <col style="width: 20%;">
+            <col style="width: 20%;">
+            <col style="width: 10%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Attendee</th>
+                <th>Status</th>
+                <th>Seat No.</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for participant in participants %}
+                <tr>
+                    <td>{{ participant["name"] }}</td>
+                    <td>
+                        {% if not participant["user_id"] %}
+                            Invited: {{ participant["join_token"] }}
+                        {% else %}
+                            Joined
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not participant["seat_number"] %}
+                            Unassigned
+                        {% else %}
+                            {{ participant["seat_number"] }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if participant["name"] != "event_admin" %}
+                            <form action="/removed" method="post">
+                                <div class="mb-3">
+                                    <input type="hidden" name="participation_id" value="{{ participant['participation_id'] }}">
+                                    <input type="hidden" name="event_id" value="{{ participant['event_id'] }}">
+                                </div>
+                                <button class="btn btn-primary" type="submit">Remove</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p></p>
+    <form action="/invited" method="post" style="text-align: left">
+        <div class="mb-3">
+        <input type="hidden" name="event_id" value="{{ event_id }}">
+        <input type="hidden" name="event_title" value="{{ event_title }}">
+        <input autocomplete="off" autofocus name="invitee_name" placeholder="Name" type="text">
+        </div>
+        <button class="btn btn-primary" type="submit">Invite</button>
+    </form>
+    <p></p>
+    <form action="/generate_seats" method="post" style="text-align: left">
+        <div class="mb-3">
+        <input type="hidden" name="event_id" value="{{ event_id }}">
+        </div>
+        <button class="btn btn-primary" type="submit" style="border-color: #4CAF50; background-color: #4CAF50">Generate Seating Plan</button>
+    </form>
+{% endblock %}

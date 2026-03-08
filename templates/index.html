@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block main %}
+    <h1> Hi {{ name }}!</h1>
+    <hr>
+    <h2>Your events</h2>
+    <table  style="width: 100%; text-align: left">
+        <colgroup>
+            <col style="width: 90%;">
+            <col style="width: 10%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Event title</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+                <tr>
+                    <td>{{ event["title"] }}</td>
+                    <td>
+                        <form action="/" method="post">
+                            <div class="mb-3">
+                                <input type="hidden" name="event_title" value="{{ event['title'] }}">
+                                <input type="hidden" name="event_id" value="{{ event['id'] }}">
+                            </div>
+                            <button class="btn btn-primary" type="submit">View</button>
+                        </form>
+                </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
